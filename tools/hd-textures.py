@@ -264,7 +264,6 @@ def main():
 
 
 def make(todo, work, a):
-    os.makedirs(a.out, exist_ok=True)
     skipped = collections.Counter()
     up = None if a.dry_run else Upscaler(a.model, a.device, a.tile)
     scale = up.scale if up else 4
@@ -288,6 +287,7 @@ def make(todo, work, a):
         print(f'  skipped {n}: {reason}')
     if a.dry_run or not jobs:
         return
+    os.makedirs(a.out, exist_ok=True)
 
     print(f'upscaling x{scale} on {up.device}, compressing in {a.jobs} processes', flush=True)
     start = shown = time.monotonic()
